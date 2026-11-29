@@ -1,0 +1,8 @@
+[project]
+name = "ethereum-mongodb"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "pymongo>=4.20.2",
+    "python-dotenv>=1.2.4",
+]
