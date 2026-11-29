@@ -23,6 +23,8 @@ MONGO_HOST_PORT = _getenv("MONGO_HOST_PORT")
 
 MONGO_ADMIN_CONN_STRING = f"mongodb://{MONGO_INITDB_ROOT_USERNAME}:{MONGO_INITDB_ROOT_PASSWORD}@localhost:{MONGO_HOST_PORT}/?authSource=admin"
 
+MONGO_DB_NAME = "ethereum"
+
 # Paths
 
 RAW_FILES_PATH = Path(__file__).resolve().parent / "raw_files"

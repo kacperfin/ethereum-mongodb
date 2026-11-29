@@ -3,7 +3,7 @@ import logging
 
 from pymongo import MongoClient
 
-from config import MONGO_ADMIN_CONN_STRING, get_raw_file_path
+from config import MONGO_ADMIN_CONN_STRING, MONGO_DB_NAME, get_raw_file_path
 
 logging.basicConfig(
     level=logging.INFO,
@@ -23,7 +23,7 @@ FILES_TO_LOAD = {
 }
 
 with MongoClient(MONGO_ADMIN_CONN_STRING) as client:
-    db = client["ethereum"]
+    db = client[MONGO_DB_NAME]
 
     for file_path, collection_name in FILES_TO_LOAD.items():
         batch = []
