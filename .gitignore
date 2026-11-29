@@ -1,5 +1,5 @@
 __pycache__/
-bq_results/
+raw_files/
 docs/
 
 .env
