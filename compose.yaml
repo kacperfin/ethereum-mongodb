@@ -2,6 +2,8 @@ services:
   mongo:
     image: mongo
     restart: always
+    command: >
+      bash -c "echo 'localdevreplicasetkeyfile1234567890' > /tmp/keyfile && chown mongodb:mongodb /tmp/keyfile && chmod 400 /tmp/keyfile && exec docker-entrypoint.sh mongod --replSet rs0 --keyFile /tmp/keyfile"
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
